@@ -66,13 +66,17 @@ async def _fetch_batch(
         _logger.warning("DexScreener: invalid response — %s", exc)
         return result
 
+    # Normalize addresses to lowercase for case-insensitive matching
+    addr_map = {a.lower(): a for a in addresses}
+
     pairs_by_token: dict[str, list[dict]] = {}
     for pair in pairs:
         if pair.get("chainId") != "solana":
             continue
-        addr: str = (pair.get("baseToken") or {}).get("address", "")
-        if addr:
-            pairs_by_token.setdefault(addr, []).append(pair)
+        addr_raw: str = (pair.get("baseToken") or {}).get("address", "").lower()
+        original_addr = addr_map.get(addr_raw)
+        if original_addr:
+            pairs_by_token.setdefault(original_addr, []).append(pair)
 
     now = datetime.now(tz=timezone.utc)
     for token_address, token_pairs in pairs_by_token.items():
