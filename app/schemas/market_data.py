@@ -7,7 +7,7 @@ from decimal import Decimal
 class MarketData:
     """Market snapshot for a token at a given point in time.
 
-    market_cap is optional — provided by Birdeye only when included in the WebSocket message.
+    market_cap is optional — provided by DexScreener when available (marketCap or fdv).
     When None, exit_mc_hit evaluation is skipped for that token.
     """
 
