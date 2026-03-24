@@ -21,6 +21,7 @@ class OpenPosition:
     amount: Decimal
     quantity: Decimal | None
     take_profit_multiplier: Decimal | None
+    stop_loss_multiplier: Decimal | None
     entry_market_cap: Decimal | None
     exit_market_cap_target: Decimal | None
     opened_at: datetime
