@@ -109,6 +109,7 @@ def _parse_position(raw: dict) -> OpenPosition | None:
             amount=Decimal(str(raw["amount"])),
             quantity=_to_decimal_or_none(raw.get("quantity")),
             take_profit_multiplier=_to_decimal_or_none(raw.get("take_profit_multiplier")),
+            stop_loss_multiplier=_to_decimal_or_none(raw.get("stop_loss_multiplier")),
             entry_market_cap=_to_decimal_or_none(raw.get("entry_market_cap")),
             exit_market_cap_target=_to_decimal_or_none(raw.get("exit_market_cap_target")),
             opened_at=datetime.fromisoformat(str(raw["opened_at"])).replace(
