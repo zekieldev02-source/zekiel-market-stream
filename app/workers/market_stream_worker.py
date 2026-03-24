@@ -36,7 +36,7 @@ class MarketStreamWorker:
                 positions = await backend_client.get_open_positions()
                 if positions is not None:
                     self._open_positions = positions
-                    _logger.debug(
+                    _logger.info(
                         "Refresh: %d open position(s) tracked.", len(self._open_positions)
                     )
             except Exception:

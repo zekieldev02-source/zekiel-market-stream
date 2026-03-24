@@ -58,7 +58,7 @@ class PositionMonitorService:
             try:
                 success = await backend_client.close_position(decision)
                 if not success:
-                    _logger.debug(
+                    _logger.warning(
                         "Close ignored for position=%s reason=%s",
                         decision.position_id,
                         decision.close_reason,
