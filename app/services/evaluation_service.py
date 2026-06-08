@@ -1,4 +1,5 @@
 import logging
+from decimal import Decimal
 
 from app.core.constants import CLOSE_REASON_EXIT_MC, CLOSE_REASON_STOP_LOSS, CLOSE_REASON_TP
 from app.schemas.close_position import CloseDecision
@@ -37,7 +38,7 @@ def evaluate(position: OpenPosition, market_data: MarketData) -> CloseDecision |
             )
 
     if position.stop_loss_multiplier and position.stop_loss_multiplier > 0:
-        sl_price = position.entry_price * position.stop_loss_multiplier
+        sl_price = position.entry_price * (Decimal("1") - position.stop_loss_multiplier)
         if current_price <= sl_price:
             _logger.info(
                 "Stop-Loss hit: position=%s token=%s current=%.10f sl=%.10f",
